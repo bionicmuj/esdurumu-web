@@ -4,168 +4,58 @@
     <meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://fagfpjnribeyirdkffxq.supabase.co; img-src 'self' data: https://fagfpjnribeyirdkffxq.supabase.co; media-src https://fagfpjnribeyirdkffxq.supabase.co; frame-src https://fagfpjnribeyirdkffxq.supabase.co; base-uri 'none'; form-action 'self'" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#FFF3F5" />
     <meta name="apple-mobile-web-app-title" content="Eş Yönetim" />
     <title>Eş Durumu · Yönetim</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="panel.css?v=a92339c9a5" />
+    <link rel="stylesheet" href="panel.css?v=2be8de1bb7" />
   </head>
   <body>
-    <header class="ust">
-      <div class="logo">
-        <svg width="40" height="36" viewBox="0 0 42 38" aria-hidden="true"><path d="M21 36 L5 20 C-0.5 14.5 1.5 4 9.5 2.5 C14.5 1.5 19 4 21 8 C23 4 27.5 1.5 32.5 2.5 C40.5 4 42.5 14.5 37 20 Z" fill="#C8324C"/><path d="M13 18 l6 6 l10 -11" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div>
-          <div class="logo-ask">Eş Durumu</div>
-          <div class="etiket">Yönetim</div>
-        </div>
-      </div>
-      <div id="kullanici" class="kullanici" hidden>
-        <span id="eposta" class="kucuk"></span>
-        <button id="cikis" class="dugme sade">Çıkış</button>
-      </div>
-    </header>
-
-    <main>
-      <!-- Giriş -->
-      <section id="giris" class="kart dar" hidden>
+    <!-- Giriş -->
+    <main id="giris" class="kapi" hidden>
+      <div class="logo"><svg width="40" height="36" viewBox="0 0 42 38" aria-hidden="true"><path d="M21 36 L5 20 C-0.5 14.5 1.5 4 9.5 2.5 C14.5 1.5 19 4 21 8 C23 4 27.5 1.5 32.5 2.5 C40.5 4 42.5 14.5 37 20 Z" fill="#C8324C"/><path d="M13 18 l6 6 l10 -11" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Eş Durumu</strong></div>
+      <form id="giris-form" class="kart">
         <h1>Yönetici girişi</h1>
-        <form id="giris-form">
-          <label>E-posta <input id="giris-eposta" type="email" autocomplete="username" required /></label>
-          <label>Şifre <input id="giris-sifre" type="password" autocomplete="current-password" required /></label>
-          <p id="giris-hata" class="hata" role="alert"></p>
-          <button class="dugme" type="submit">Giriş yap</button>
-        </form>
-      </section>
-
-      <section id="kod-ekrani" class="kart dar" hidden>
-        <h1>Doğrulama kodu</h1>
-        <form id="kod-form">
-          <label>Telefonundaki doğrulama uygulamasında yazan 6 haneli kod
-            <input id="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required /></label>
-          <p id="kod-hata" class="hata" role="alert"></p>
-          <button class="dugme" type="submit">Devam et</button>
-        </form>
-      </section>
-
-      <!-- Panel -->
-      <section id="panel" hidden>
-        <nav class="sekmeler" role="tablist">
-          <button role="tab" data-sekme="basvurular" class="sekme secili">Başvurular <span id="say-basvuru" class="rozet">0</span></button>
-          <button role="tab" data-sekme="uyeler" class="sekme">Üyeler</button>
-          <button role="tab" data-sekme="fotograflar" class="sekme">Yeni fotoğraflar <span id="say-foto" class="rozet">0</span></button>
-          <button role="tab" data-sekme="sikayetler" class="sekme">Şikâyetler <span id="say-sikayet" class="rozet">0</span></button>
-          <button role="tab" data-sekme="banlilar" class="sekme">Banlılar <span id="say-banli" class="rozet">0</span></button>
-          <button role="tab" data-sekme="kurumlar" class="sekme">Kurum önerileri <span id="say-kurum" class="rozet">0</span></button>
-          <button role="tab" data-sekme="test" class="sekme">Test üyeleri <span id="say-test" class="rozet">0</span></button>
-          <button role="tab" data-sekme="acilis" class="sekme">Açılış</button>
-          <button role="tab" data-sekme="guvenlik" class="sekme">Güvenlik</button>
-          <button id="yenile" class="dugme sade sag">↻ Yenile</button>
-        </nav>
-        <p id="panel-mesaj" class="mesaj" role="status"></p>
-        <div id="liste-basvurular" class="liste"></div>
-        <div id="liste-fotograflar" class="liste" hidden></div>
-        <div id="liste-sikayetler" class="liste" hidden></div>
-        <div id="liste-banlilar" class="liste" hidden></div>
-        <div id="liste-kurumlar" class="liste" hidden></div>
-        <div id="liste-uyeler" class="liste" hidden>
-          <article class="kart">
-            <form id="uye-ara-form" class="ara">
-              <label>Üye ara <input id="uye-ara" type="search" placeholder="Ad, e-posta, il ya da kurum" autocomplete="off" /></label>
-              <label>Göster
-                <select id="uye-suzgec">
-                  <option value="hepsi">Herkes</option>
-                  <option value="gercek">Gerçek üyeler</option>
-                  <option value="onayli">Onaylı</option>
-                  <option value="inceleme">Onay bekleyen</option>
-                  <option value="eksik">Kayıt olup başvurmayan</option>
-                  <option value="ret">Reddedilen</option>
-                  <option value="banli">Banlı</option>
-                  <option value="askida">Davet hakkı askıda</option>
-                  <option value="test">Test üyeleri</option>
-                  <option value="demo">Demo hesaplar</option>
-                </select>
-              </label>
-            </form>
-            <p id="uye-ozet" class="kucuk"></p>
-            <p id="uye-bulunan" class="kucuk" role="status"></p>
-          </article>
-          <div id="uye-kartlar" class="liste"></div>
-          <button id="uye-devam" class="dugme ikincil" hidden>Devamını göster</button>
-        </div>
-        <div id="liste-guvenlik" class="liste" hidden>
-          <article class="kart">
-            <h3>İki adımlı giriş</h3>
-            <p id="mfa-durum"></p>
-            <button id="mfa-kur" class="dugme" hidden>Kur</button>
-            <form id="mfa-form" hidden>
-              <ol>
-                <li>Telefonuna Google Authenticator gibi bir doğrulama uygulaması kur.</li>
-                <li>Uygulamada artıya dokunup bu kareyi okut. Panel aynı telefondaysa kare yerine şu anahtarı gir: <code id="mfa-anahtar"></code></li>
-                <li>Uygulamada çıkan 6 haneli kodu yaz.</li>
-              </ol>
-              <img id="mfa-kare" class="kare" alt="Doğrulama uygulamasıyla okutulacak kare kod" />
-              <label>Kod <input id="mfa-kod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required /></label>
-              <button class="dugme" type="submit">Aç</button>
-            </form>
-          </article>
-          <article class="kart">
-            <h3>Son işlemler</h3>
-            <p class="kucuk">Panelde yapılan son 100 işlem. Tanımadığın bir işlem görürsen şifreni değiştir.</p>
-            <ul id="kayit-liste" class="kayitlar"></ul>
-          </article>
-        </div>
-        <div id="liste-test" class="liste" hidden>
-          <article class="kart">
-            <h3>Test üyeleri</h3>
-            <p id="test-bitis" class="kucuk"></p>
-            <p class="kucuk">Yalnızca bu listedeki e-postalar belgesiz test üyesi olur. Test edeni önce buraya, sonra mağaza test listesine ekle. Birden çok adresi virgül ya da boşlukla ayırabilirsin.</p>
-            <form id="test-form" class="satir">
-              <label>Uygulamaya gireceği e-posta <input id="test-eposta" type="text" autocomplete="off" required /></label>
-              <button class="dugme" type="submit">Ekle</button>
-            </form>
-            <div id="test-liste" class="liste"></div>
-          </article>
-        </div>
-        <div id="liste-acilis" class="liste" hidden>
-          <article class="kart">
-            <div class="satir">
-              <h3>Eşleşmeler</h3>
-              <span id="acilis-durum" class="etiket etiket-kutu">—</span>
-            </div>
-            <div class="bilgi">
-              <div><span class="etiket">Doğrulanmış üye</span><span id="acilis-uye">—</span></div>
-              <div><span class="etiket">Kadın üye</span><span id="acilis-kadin">—</span></div>
-              <div><span class="etiket">Hazırlık (üyelerin gördüğü)</span><span id="acilis-yuzde">—</span></div>
-              <div><span class="etiket">Açılış tarihi</span><span id="acilis-tarih">—</span></div>
-            </div>
-            <p class="kucuk">Kadın/erkek oranı yalnızca burada görünür; üyelere tek bir hazırlık yüzdesi gösterilir.</p>
-          </article>
-          <article class="kart">
-            <h3>Açılış koşulu</h3>
-            <p class="kucuk">İki koşul da sağlanınca eşleşmeler herkes için aynı anda kendiliğinden açılır. Davetlerden kazanılan Plus günleri o gün başlar.</p>
-            <form id="acilis-form" class="satir">
-              <label>Doğrulanmış üye sayısı <input id="hedef-uye" type="number" min="1" step="1" required /></label>
-              <label>En az kadın oranı (%) <input id="hedef-oran" type="number" min="0" max="100" step="1" required /></label>
-              <button class="dugme" type="submit">Kaydet</button>
-            </form>
-          </article>
-          <article class="kart">
-            <h3>Elle aç</h3>
-            <p class="kucuk">Koşulu beklemeden eşleşmeleri hemen açar. Geri alınamaz.</p>
-            <button id="elle-ac" class="dugme ikincil">Eşleşmeleri şimdi aç</button>
-          </article>
-        </div>
-      </section>
+        <label>E-posta <input id="giris-eposta" type="email" autocomplete="username" required /></label>
+        <label>Şifre <input id="giris-sifre" type="password" autocomplete="current-password" required /></label>
+        <p id="giris-hata" class="hata" role="alert"></p>
+        <button class="dugme ana tam" type="submit">Giriş yap</button>
+      </form>
     </main>
+
+    <main id="kod-ekrani" class="kapi" hidden>
+      <form id="kod-form" class="kart">
+        <h1>Doğrulama kodu</h1>
+        <label>Telefonundaki doğrulama uygulamasında yazan 6 haneli kod
+          <input id="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required /></label>
+        <p id="kod-hata" class="hata" role="alert"></p>
+        <button class="dugme ana tam" type="submit">Devam et</button>
+        <button id="kod-vazgec" class="dugme yazi tam" type="button">Başka hesapla gir</button>
+      </form>
+    </main>
+
+    <!-- Panel -->
+    <div id="panel" hidden>
+      <nav class="menu" aria-label="Bölümler">
+        <div class="logo"><svg width="30" height="27" viewBox="0 0 42 38" aria-hidden="true"><path d="M21 36 L5 20 C-0.5 14.5 1.5 4 9.5 2.5 C14.5 1.5 19 4 21 8 C23 4 27.5 1.5 32.5 2.5 C40.5 4 42.5 14.5 37 20 Z" fill="#C8324C"/><path d="M13 18 l6 6 l10 -11" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Eş Durumu</strong></div>
+        <a href="#/bugun" data-bolum="bugun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>Bugün</span></a>
+        <a href="#/incele" data-bolum="incele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 12.5l2.5 2.5 5-5.5M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg><span>İncele</span><b id="is-sayisi" hidden></b></a>
+        <a href="#/uyeler" data-bolum="uyeler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.4-3.6 3-5.5 6.5-5.5s6.1 1.9 6.5 5.5M16 4.900a3.500 3.500 0 0 1 0 6.200M18 14.900c2 .7 3.200 2.400 3.500 5.100"/></svg><span>Üyeler</span></a>
+        <a href="#/ayarlar" data-bolum="ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9M15.500 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8.500 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg><span>Ayarlar</span></a>
+      </nav>
+      <main id="icerik" tabindex="-1"></main>
+    </div>
+
+    <p id="bildiri" role="status" hidden></p>
 
     <script src="supabase.js?v=41d8bb734a"></script>
     <script src="ayarlar.js?v=ae6830198a"></script>
-    <script src="panel.js?v=b4c641abc0"></script>
+    <script src="panel.js?v=205a550aba"></script>
   </body>
 </html>
